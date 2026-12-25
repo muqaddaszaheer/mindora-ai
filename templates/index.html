@@ -1,366 +1,1617 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0c1030">
-<meta name="description" content="Mindora AI: 1,000 general knowledge questions, a quiz mode and a knowledge-base chat assistant.">
-<title>Mindora AI | Think Smart. Learn More.</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--navy:#0c1030;--violet:#7357f6;--pink:#d255d8;--cyan:#32d2ee;--ink:#171b3d;--muted:#636a8d;--line:#e5e6f6;--grad:linear-gradient(120deg,#6a55f5,#a44ff0 55%,#d255c8)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#f5f6fe;color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.6}
-h1,h2,h3,.brand,.num{font-family:Outfit,system-ui,sans-serif;line-height:1.15}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
-button:disabled{cursor:default}
-:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
-.wrap{width:min(1180px,92%);margin:auto}
-.top{background:radial-gradient(circle at 12% 20%,rgba(115,87,246,.55),transparent 34%),radial-gradient(circle at 88% 80%,rgba(210,85,216,.35),transparent 34%),radial-gradient(circle at 70% 5%,rgba(50,210,238,.22),transparent 28%),var(--navy);color:#fff;padding-bottom:80px}
-nav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0}
-.brand{display:flex;align-items:center;gap:11px;font-size:25px;font-weight:900;color:#fff;text-decoration:none}
-.gem{position:relative;overflow:hidden;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--grad);box-shadow:0 0 28px rgba(164,79,240,.8);font-size:22px;flex-shrink:0}
-.gem::after{content:"";position:absolute;width:40%;height:200%;background:rgba(255,255,255,.5);transform:rotate(25deg);left:-90%;animation:shine 3.8s infinite}
-.links{display:flex;gap:6px}
-.links a{color:#dcdefa;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:30px}
-.links a:hover{background:rgba(255,255,255,.12)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:46px;align-items:center;padding-top:34px}
-.tag{display:inline-block;padding:7px 15px;border-radius:30px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);font-size:12px;font-weight:800;letter-spacing:.6px}
-h1{font-size:clamp(38px,5.4vw,66px);font-weight:900;margin:22px 0 16px}
-.shimmer{background:linear-gradient(90deg,#8be9fb,#b6a6ff,#ff9fe4,#8be9fb);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
-.lead{color:#c8ccee;font-size:17px;max-width:500px;margin:0}
-.lead strong{color:#fff}
-.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.stat{padding:13px 20px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);font-size:12px;font-weight:700;color:#c8ccee}
-.num{display:block;font-size:30px;font-weight:900;color:#fff}
-.chat{display:flex;flex-direction:column;height:580px;background:#fff;color:var(--ink);border-radius:26px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.3),0 0 55px rgba(115,87,246,.45)}
-.chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 18px;background:var(--grad);color:#fff}
-.chat-head b{font-size:16px;display:block;line-height:1.3}
-.chat-head small{font-weight:600;opacity:.92}
-.ghost{border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:#fff;border-radius:30px;padding:7px 14px;font-weight:800;font-size:12px;white-space:nowrap}
-.msgs{flex:1;min-height:0;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;background:#fbfbff}
-.msg{max-width:88%;flex-shrink:0;padding:11px 15px;border-radius:5px 17px 17px 17px;background:#f0eeff;font-size:14px;overflow-wrap:anywhere;animation:rise .3s}
-.msg.me{align-self:flex-end;border-radius:17px 5px 17px 17px;background:var(--grad);color:#fff}
-.msg .ans{font-size:16px;font-weight:800}
-.msg small{display:block;margin-top:6px;color:var(--muted);font-size:11.5px}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
-.chip{border:1px solid #d8d2ff;background:#fff;color:#4a37c9;border-radius:14px;padding:7px 12px;font-size:12.5px;font-weight:700;text-align:left}
-.chip:hover{background:var(--violet);border-color:var(--violet);color:#fff}
-.ask{display:flex;gap:9px;padding:13px;border-top:1px solid var(--line)}
-.ask input,.tools input,.tools select{min-width:0;border:2px solid var(--line);border-radius:14px;background:#fff;padding:12px 15px}
-.ask input{flex:1}
-.btn{position:relative;overflow:hidden;border:0;border-radius:14px;background:var(--grad);color:#fff;font-weight:800;padding:12px 22px;box-shadow:0 8px 22px rgba(115,87,246,.35);transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn:disabled{opacity:.5;transform:none}
-section.block{padding-top:66px;scroll-margin-top:10px}
-.block h2{font-size:34px;font-weight:900;margin:0 0 4px}
-.sub{color:var(--muted);margin:0 0 24px}
-.topics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.topic{--c:#6a55f5;text-align:left;border:1px solid var(--line);border-bottom:4px solid var(--c);border-radius:20px;background:#fff;padding:18px;transition:.2s}
-.topic:hover,.topic.on{transform:translateY(-5px);box-shadow:0 16px 34px color-mix(in srgb,var(--c) 28%,transparent)}
-.topic.on{background:color-mix(in srgb,var(--c) 9%,#fff);border-color:var(--c)}
-.topic i{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:color-mix(in srgb,var(--c) 15%,#fff);font-style:normal;font-size:24px;margin-bottom:12px}
-.topic b{display:block;font-size:14px;line-height:1.35}
-.topic span{font-size:12px;font-weight:800;color:var(--c)}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.tools input{flex:1 1 240px}
-.tools select{flex:0 1 270px}
-.count{font-weight:800;color:var(--violet);font-size:13px;margin:0 0 12px}
-.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}
-.q{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;transition:box-shadow .2s}
-.q:hover{box-shadow:0 12px 28px rgba(60,50,140,.11)}
-.q small{font-weight:800;color:var(--violet);font-size:11px}
-.q p{margin:6px 0 12px;font-weight:700;font-size:14.5px}
-.q button{border:1px solid #d8d2ff;border-radius:11px;background:#f7f5ff;color:#4a37c9;font-weight:800;font-size:12px;padding:8px 13px}
-.q div{margin-top:12px;padding:11px 14px;border-radius:12px;background:#eafbf3;border:1px solid #c5ecd9;color:#12603f;font-weight:800}
-.more{display:block;margin:22px auto 0}
-.quiz{background:var(--navy);color:#fff;border-radius:28px;padding:clamp(20px,4vw,38px);box-shadow:0 24px 55px rgba(23,27,61,.28)}
-.quiz-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:800;color:#b9bdf0;font-size:13px}
-.quiz h3{font-size:clamp(20px,3vw,28px);margin:16px 0 20px}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}
-.opt{text-align:left;padding:15px 18px;border-radius:15px;border:2px solid rgba(255,255,255,.17);background:rgba(255,255,255,.07);color:#fff;font-weight:700}
-.opt:not(:disabled):hover{border-color:var(--cyan)}
-.opt.good{background:#14855a;border-color:#4ce3a8}
-.opt.bad{background:#a52f46;border-color:#ff8ea3}
-footer{text-align:center;padding:60px 15px 30px;color:var(--muted);font-size:13px}
-[hidden]{display:none!important}
-@keyframes flow{to{background-position:250% center}}
-@keyframes shine{0%,60%{left:-90%}100%{left:170%}}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}}
-@media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr)}.topics{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.topics,.list,.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.list,.opts{grid-template-columns:minmax(0,1fr)}.links a{padding:6px 8px;font-size:12.5px}.brand span:last-child{display:none}.tools select{flex:1 1 100%}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1028">
+    <meta name="description" content="Mindora AI is a general knowledge learning platform with topic-based questions, interactive quizzes and a knowledge-based chatbot.">
+
+    <title>Mindora AI | Think Smart. Learn More.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #0b1028;
+            --violet: #705ce5;
+            --purple: #8b5bdc;
+            --cyan: #70d9ef;
+            --ink: #171b3d;
+            --muted: #6b7190;
+            --line: #e7e8f3;
+            --gradient: linear-gradient(115deg, #6858df, #9258dc);
+            --page: #f6f7fc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--page);
+            color: var(--ink);
+            font-family: "Plus Jakarta Sans", sans-serif;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .brand, .number {
+            font-family: "Outfit", sans-serif;
+            line-height: 1.15;
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--cyan);
+            outline-offset: 3px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        .container {
+            width: min(1180px, 92%);
+            margin: 0 auto;
+        }
+
+        /* HERO */
+
+        .hero-section {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            color: white;
+            padding-bottom: 76px;
+            background:
+                radial-gradient(ellipse at 15% 15%, rgba(111, 91, 245, 0.22), transparent 38%),
+                radial-gradient(ellipse at 85% 75%, rgba(51, 160, 220, 0.13), transparent 36%),
+                linear-gradient(135deg, #0b1028 0%, #111638 55%, #171333 100%);
+        }
+
+        .hero-section::before,
+        .hero-section::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            pointer-events: none;
+            border-radius: 50%;
+        }
+
+        .hero-section::before {
+            width: 380px;
+            height: 380px;
+            top: 100px;
+            right: -220px;
+            border: 1px solid rgba(160, 150, 255, 0.13);
+            box-shadow: 0 0 90px rgba(115, 87, 246, 0.12);
+        }
+
+        .hero-section::after {
+            width: 260px;
+            height: 260px;
+            bottom: -170px;
+            left: -120px;
+            border: 1px solid rgba(91, 204, 235, 0.12);
+        }
+
+        nav {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 23px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            text-decoration: none;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+        }
+
+        .logo {
+            display: grid;
+            place-items: center;
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #7765f7, #a65be8);
+            box-shadow: 0 7px 24px rgba(115, 87, 246, 0.28);
+            font-size: 23px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            color: #c9cee7;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 15px;
+            border-radius: 10px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        .hero {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(380px, 0.92fr);
+            gap: 55px;
+            align-items: center;
+            padding-top: 65px;
+        }
+
+        .hero-copy {
+            padding: 12px 0;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 13px;
+            border: 1px solid rgba(174, 162, 255, 0.24);
+            background: rgba(120, 103, 245, 0.10);
+            border-radius: 30px;
+            color: #d5d0ff;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            max-width: 650px;
+            margin: 24px 0 20px;
+            color: white;
+            font-size: clamp(42px, 5.2vw, 67px);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -2.5px;
+        }
+
+        .shimmer {
+            background: linear-gradient(100deg, #a9b8ff 0%, #c5a9ff 48%, #83dff2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .lead {
+            max-width: 490px;
+            margin: 0;
+            color: #b9c1dd;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .lead strong {
+            color: white;
+            font-weight: 700;
+        }
+
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .stat {
+            min-width: 108px;
+            padding: 14px 17px;
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.055);
+            color: #bfc6df;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .number {
+            display: block;
+            margin-bottom: 3px;
+            color: white;
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        /* CHATBOT */
+
+        .chat {
+            display: flex;
+            flex-direction: column;
+            height: 525px;
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            border-radius: 22px;
+            background: white;
+            color: var(--ink);
+            box-shadow:
+                0 28px 65px rgba(0, 0, 0, 0.30),
+                0 0 0 5px rgba(255, 255, 255, 0.035);
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 17px 19px;
+            background: linear-gradient(115deg, #6254dc, #8058dc);
+            color: white;
+        }
+
+        .chat-header b {
+            display: block;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .chat-header small {
+            display: block;
+            margin-top: 3px;
+            color: rgba(255, 255, 255, 0.83);
+            font-size: 11px;
+        }
+
+        .ghost {
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 9px;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            transition: background 0.2s;
+        }
+
+        .ghost:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .messages {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            padding: 20px;
+            background: #fafaff;
+        }
+
+        .message {
+            max-width: 88%;
+            padding: 12px 15px;
+            border: 1px solid #e9e6fa;
+            border-radius: 5px 15px 15px 15px;
+            background: #f0eeff;
+            color: #29264b;
+            font-size: 13px;
+            line-height: 1.65;
+            overflow-wrap: anywhere;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            border: none;
+            border-radius: 15px 5px 15px 15px;
+            background: linear-gradient(120deg, #6858df, #8759df);
+            color: white;
+        }
+
+        .message-answer {
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.7;
+        }
+
+        .message small {
+            display: block;
+            margin-top: 7px;
+            color: #777493;
+            font-size: 10px;
+        }
+
+        .chat-form {
+            display: flex;
+            gap: 9px;
+            padding: 14px;
+            border-top: 1px solid #ecebf5;
+            background: white;
+        }
+
+        .chat-form input,
+        .search-input,
+        .topic-select {
+            min-width: 0;
+            border: 1px solid #dedff0;
+            border-radius: 11px;
+            background: white;
+            padding: 12px 14px;
+            color: var(--ink);
+        }
+
+        .chat-form input {
+            flex: 1;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .chat-form input:focus,
+        .search-input:focus,
+        .topic-select:focus {
+            border-color: #7965e8;
+            box-shadow: 0 0 0 3px rgba(121, 101, 232, 0.10);
+        }
+
+        .button {
+            border: none;
+            border-radius: 11px;
+            padding: 12px 20px;
+            background: var(--gradient);
+            color: white;
+            font-weight: 800;
+            box-shadow: 0 6px 17px rgba(104, 88, 223, 0.20);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(104, 88, 223, 0.28);
+        }
+
+        .suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 10px;
+        }
+
+        .suggestion {
+            border: 1px solid #e1dcfa;
+            border-radius: 9px;
+            padding: 7px 10px;
+            background: white;
+            color: #5745bd;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .suggestion:hover {
+            background: #f1efff;
+        }
+
+        /* GENERAL SECTIONS */
+
+        section.block {
+            padding-top: 68px;
+            scroll-margin-top: 18px;
+        }
+
+        .block h2 {
+            margin: 0 0 7px;
+            font-size: 34px;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            margin: 0 0 25px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* TOPICS */
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .topic-card {
+            --color: #7357f6;
+            min-width: 0;
+            text-align: left;
+            border: 1px solid var(--line);
+            border-bottom: 4px solid var(--color);
+            border-radius: 17px;
+            background: white;
+            padding: 18px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .topic-card:hover,
+        .topic-card.active {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(60, 50, 140, 0.12);
+        }
+
+        .topic-card.active {
+            background: #f2efff;
+            border-color: var(--color);
+        }
+
+        .topic-icon {
+            display: grid;
+            place-items: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 13px;
+            background: #f0edff;
+            font-style: normal;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .topic-card b {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+
+        .topic-card span {
+            color: var(--color);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* QUESTION LIBRARY */
+
+        .tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 13px;
+        }
+
+        .search-input {
+            flex: 1 1 240px;
+        }
+
+        .topic-select {
+            flex: 0 1 270px;
+        }
+
+        .count {
+            color: var(--violet);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .question-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+            align-items: start;
+        }
+
+        .question-card {
+            min-width: 0;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: white;
+            padding: 18px;
+        }
+
+        .question-card small {
+            color: var(--violet);
+            font-weight: 800;
+            font-size: 11px;
+        }
+
+        .question-card p {
+            margin: 8px 0 13px;
+            font-size: 14px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .question-card button {
+            border: 1px solid #d8d2ff;
+            border-radius: 9px;
+            background: #f7f5ff;
+            color: #4a37c9;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .answer {
+            margin-top: 12px;
+            padding: 12px;
+            border: 1px solid #c5ecd9;
+            border-radius: 11px;
+            background: #eafbf3;
+            color: #12603f;
+            font-size: 13px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .more {
+            display: block;
+            margin: 22px auto 0;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            padding: 25px;
+            border: 1px dashed #d8d9e8;
+            border-radius: 14px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        /* QUIZ */
+
+        .quiz-box {
+            padding: clamp(20px, 4vw, 38px);
+            border-radius: 23px;
+            background: var(--navy);
+            color: white;
+            box-shadow: 0 22px 50px rgba(23, 27, 61, 0.18);
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            color: #c8ccee;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .quiz-box h3 {
+            margin: 20px 0;
+            font-size: clamp(20px, 3vw, 28px);
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            min-width: 0;
+            text-align: left;
+            padding: 14px 17px;
+            border: 2px solid rgba(255, 255, 255, 0.17);
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.07);
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+            transition: border-color 0.2s;
+        }
+
+        .option:not(:disabled):hover {
+            border-color: var(--cyan);
+        }
+
+        .option.correct {
+            background: #14855a;
+            border-color: #4ce3a8;
+        }
+
+        .option.wrong {
+            background: #a52f46;
+            border-color: #ff8ea3;
+        }
+
+        .quiz-feedback {
+            min-height: 24px;
+            margin: 0 0 12px;
+            color: #c8ccee;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        footer {
+            padding: 55px 15px 30px;
+            color: var(--muted);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        footer strong {
+            color: var(--ink);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 980px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 35px;
+                padding-top: 45px;
+            }
+
+            .hero-copy {
+                max-width: 680px;
+            }
+
+            .chat {
+                width: 100%;
+                max-width: 650px;
+                margin: auto;
+            }
+
+            .topic-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .hero-section {
+                padding-bottom: 48px;
+            }
+
+            nav {
+                padding: 17px 0;
+            }
+
+            .brand {
+                gap: 7px;
+                font-size: 20px;
+            }
+
+            .logo {
+                width: 38px;
+                height: 38px;
+            }
+
+            .nav-links {
+                gap: 2px;
+            }
+
+            .nav-links a {
+                padding: 7px 8px;
+                font-size: 11px;
+            }
+
+            .hero {
+                padding-top: 35px;
+                gap: 28px;
+            }
+
+            h1 {
+                font-size: clamp(39px, 10vw, 54px);
+                letter-spacing: -1.8px;
+            }
+
+            .lead {
+                font-size: 14px;
+            }
+
+            .stats {
+                gap: 8px;
+            }
+
+            .stat {
+                min-width: 0;
+                flex: 1;
+                padding: 12px;
+            }
+
+            .chat {
+                height: 500px;
+                border-radius: 17px;
+            }
+
+            .chat-header {
+                padding: 14px;
+            }
+
+            .messages {
+                padding: 14px;
+            }
+
+            .chat-form {
+                padding: 10px;
+            }
+
+            .chat-form input {
+                padding: 11px;
+            }
+
+            .chat-form .button {
+                padding: 11px 14px;
+            }
+
+            .topic-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .question-grid,
+            .options {
+                grid-template-columns: 1fr;
+            }
+
+            .topic-select {
+                flex: 1 1 100%;
+            }
+
+            section.block {
+                padding-top: 52px;
+            }
+
+            .block h2 {
+                font-size: 29px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .nav-links a {
+                padding: 6px;
+                font-size: 10px;
+            }
+
+            .brand {
+                font-size: 18px;
+            }
+
+            .tag {
+                font-size: 9px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
 </head>
+
 <body>
-<div class="top">
-  <div class="wrap">
-    <nav>
-      <a class="brand" href="#"><span class="gem">✦</span><span>Mindora AI</span></a>
-      <div class="links"><a href="#topics">Topics</a><a href="#library">Questions</a><a href="#quizzes">Quiz</a></div>
-    </nav>
-    <div class="hero">
-      <div>
-        <span class="tag">✨ GENERAL KNOWLEDGE LEARNING PLATFORM</span>
-        <h1>Think Smart.<br><span class="shimmer">Learn More.<br>Grow Every Day.</span></h1>
-        <p class="lead">Ask a question, <strong>explore 10 topics</strong> and <strong>test yourself</strong> with a quiz. Every answer comes from the Mindora question library.</p>
-        <div class="stats">
-          <div class="stat"><span class="num" id="totalQ">—</span>Questions</div>
-          <div class="stat"><span class="num" id="totalT">—</span>Topics</div>
-          <div class="stat"><span class="num">🏆</span>Quiz mode</div>
+
+    <div class="hero-section">
+        <div class="container">
+
+            <nav aria-label="Main navigation">
+                <a class="brand" href="#">
+                    <span class="logo" aria-hidden="true">✦</span>
+                    <span>Mindora AI</span>
+                </a>
+
+                <div class="nav-links">
+                    <a href="#topics">Topics</a>
+                    <a href="#library">Questions</a>
+                    <a href="#quiz">Quiz</a>
+                </div>
+            </nav>
+
+            <div class="hero">
+
+                <div class="hero-copy">
+                    <span class="tag">✦ GENERAL KNOWLEDGE LEARNING PLATFORM</span>
+
+                    <h1>
+                        Think Smart.
+                        <br>
+                        <span class="shimmer">Learn More.<br>Grow Every Day.</span>
+                    </h1>
+
+                    <p class="lead">
+                        Explore interesting topics, discover knowledge,
+                        ask questions and test your understanding with
+                        interactive quizzes.
+                        <strong>Learn something new every day.</strong>
+                    </p>
+
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="number" id="totalQuestions">—</span>
+                            Questions
+                        </div>
+
+                        <div class="stat">
+                            <span class="number" id="totalTopics">—</span>
+                            Topics
+                        </div>
+
+                        <div class="stat">
+                            <span class="number">🏆</span>
+                            Quiz Mode
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat" id="chat">
+                    <div class="chat-header">
+                        <div>
+                            <b>Mindora Assistant</b>
+                            <small>Knowledge-based chat assistant</small>
+                        </div>
+
+                        <button class="ghost" id="newChat" type="button">
+                            ↻ New Chat
+                        </button>
+                    </div>
+
+                    <div class="messages" id="messages" aria-live="polite"></div>
+
+                    <form class="chat-form" id="chatForm">
+                        <input
+                            id="chatInput"
+                            type="text"
+                            maxlength="500"
+                            placeholder="Ask a general knowledge question..."
+                            aria-label="Enter your question"
+                            autocomplete="off"
+                            required
+                        >
+
+                        <button class="button" id="sendButton" type="submit">
+                            Ask
+                        </button>
+                    </form>
+                </div>
+
+            </div>
         </div>
-      </div>
-      <div class="chat" id="chat">
-        <div class="chat-head">
-          <div><b>Mindora Assistant</b><small>Answers from the question library</small></div>
-          <button class="ghost" id="newChat" type="button">↻ New chat</button>
-        </div>
-        <div class="msgs" id="msgs" aria-live="polite"></div>
-        <form class="ask" id="form">
-          <input id="input" maxlength="500" placeholder="Type your question..." aria-label="Your question" autocomplete="off">
-          <button class="btn" id="send" type="submit">Ask</button>
-        </form>
-      </div>
     </div>
-  </div>
-</div>
 
-<main class="wrap">
-  <section class="block" id="topics">
-    <h2>Explore Topics 🧭</h2>
-    <p class="sub">Pick a <strong>topic</strong> to see all of its questions.</p>
-    <div class="topics" id="topicGrid"></div>
-  </section>
+    <main class="container">
 
-  <section class="block" id="library">
-    <h2>Question Library 📚</h2>
-    <p class="sub">Search any question, then <strong>show or hide</strong> its answer.</p>
-    <div class="tools">
-      <input type="search" id="search" placeholder="🔍 Search questions..." aria-label="Search questions">
-      <select id="filter" aria-label="Topic"><option value="">All topics</option></select>
-    </div>
-    <p class="count" id="count" role="status">Loading questions...</p>
-    <div class="list" id="list"></div>
-    <button class="btn more" id="more" type="button" hidden>Show more questions</button>
-  </section>
+        <section class="block" id="topics">
+            <h2>Explore Topics 🧭</h2>
+            <p class="subtitle">
+                Choose a topic and explore its questions.
+            </p>
 
-  <section class="block" id="quizzes">
-    <h2>Quiz Challenge 🏆</h2>
-    <p class="sub"><strong>10 random questions</strong> from the topic selected above, or from all topics.</p>
-    <div class="quiz">
-      <div class="quiz-head"><span id="qStep">Ready when you are</span><span id="qScore"></span></div>
-      <h3 id="qText">How much do you know?</h3>
-      <div class="opts" id="opts"></div>
-      <button class="btn" id="next" type="button" disabled>Start quiz</button>
-    </div>
-  </section>
-</main>
-<footer><strong>Mindora AI</strong> · Think Smart. Learn More. Grow Every Day.<br>A knowledge-base chat assistant built with FastAPI and scikit-learn.</footer>
+            <div class="topic-grid" id="topicGrid"></div>
+        </section>
 
-<script>
-"use strict";
-const $ = id => document.getElementById(id);
-const STYLE = [["🔬","#2477e8"],["🏛️","#b7791f"],["🌍","#0f9d76"],["🕌","#168a46"],["⚽","#e0662f"],["💻","#0e8fb8"],["🤖","#8b4fe8"],["📐","#d83f87"],["🩺","#d94452"],["🧩","#5b55e8"]];
-const LEAD = /^(which [^:]*(answers this|associated with this|identified by this)[^:]*|identify the place[^:]*|answer this pakistan[^:]*):\s*/i;
-let topics = [], all = [], shown = 20, chatId = 0, busy = false, quiz = null;
+        <section class="block" id="library">
+            <h2>Question Library 📚</h2>
+            <p class="subtitle">
+                Search questions and reveal their answers.
+            </p>
 
-const el = (tag, cls, text) => {
-  const node = document.createElement(tag);
-  if (cls) node.className = cls;
-  if (text !== undefined) node.textContent = text;
-  return node;
-};
-const shuffle = list => {
-  const a = [...list];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-};
-const plain = q => q.replace(LEAD, "").replace(/^./, c => c.toUpperCase());
-const titleCase = name => name.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()).replace(/\bIt\b/, "IT");
+            <div class="tools">
+                <input
+                    class="search-input"
+                    id="searchInput"
+                    type="search"
+                    placeholder="🔍 Search questions..."
+                    aria-label="Search questions"
+                >
 
-/* ---------- Chat ---------- */
-function say(text, who) {
-  const node = el("div", "msg " + (who || ""), text);
-  $("msgs").append(node);
-  $("msgs").scrollTop = $("msgs").scrollHeight;
-  return node;
-}
-function chips(questions) {
-  const box = el("div", "chips");
-  questions.forEach(q => {
-    const b = el("button", "chip", q);
-    b.type = "button";
-    b.addEventListener("click", () => ask(q));
-    box.append(b);
-  });
-  return box;
-}
-function welcome() {
-  $("msgs").replaceChildren();
-  const node = say("👋 Hello! Ask me a general knowledge question, or try one of these:");
-  if (!all.length) return;
-  const picks = shuffle(topics).slice(0, 3).map(t => plain(shuffle(t.questions)[0].question));
-  node.append(chips(picks));
-  const other = el("button", "chip", "🎲 Show different questions");
-  other.type = "button";
-  other.addEventListener("click", welcome);
-  node.lastChild.append(other);
-}
-async function ask(question) {
-  const text = question.trim();
-  if (!text || busy) return;
-  const mine = chatId;
-  busy = true;
-  $("send").disabled = true;
-  $("input").value = "";
-  say(text, "me");
-  const reply = say("Searching the library...");
-  try {
-    const res = await fetch("/ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: text}), signal: AbortSignal.timeout(30000)});
-    const data = await res.json();
-    if (mine !== chatId) return;
-    if (!res.ok || typeof data.answer !== "string") throw new Error("bad reply");
-    if (data.matched_question !== "None") {
-      reply.replaceChildren(el("div", "ans", "✅ " + data.answer),
-        el("small", "", "Matched: " + plain(data.matched_question)),
-        el("small", "", `${titleCase(data.category || "")} · Match score ${Math.round(data.confidence * 100)}%`));
-    } else {
-      reply.textContent = data.answer;
-      if (data.suggestions?.length) reply.append(chips(data.suggestions));
-    }
-  } catch {
-    if (mine !== chatId) return;
-    reply.textContent = "⚠️ I couldn't reach the server. Please try again.";
-  } finally {
-    if (mine === chatId) {
-      busy = false;
-      $("send").disabled = false;
-      $("msgs").scrollTop = $("msgs").scrollHeight;
-    }
-  }
-}
-$("form").addEventListener("submit", e => { e.preventDefault(); ask($("input").value); });
-$("newChat").addEventListener("click", () => { chatId++; busy = false; $("send").disabled = false; $("input").value = ""; welcome(); });
+                <select
+                    class="topic-select"
+                    id="topicFilter"
+                    aria-label="Filter by topic"
+                >
+                    <option value="">All Topics</option>
+                </select>
+            </div>
 
-/* ---------- Library ---------- */
-function filtered() {
-  const term = $("search").value.trim().toLowerCase(), topic = $("filter").value;
-  return all.filter(i => (!topic || i.topic === topic) && i.question.toLowerCase().includes(term));
-}
-function card(item) {
-  const box = el("article", "q"), button = el("button", "", "👁 Show answer"), answer = el("div", "", item.answer);
-  answer.hidden = true;
-  button.type = "button";
-  button.setAttribute("aria-expanded", "false");
-  button.addEventListener("click", () => {
-    answer.hidden = !answer.hidden;
-    button.textContent = answer.hidden ? "👁 Show answer" : "🙈 Hide answer";
-    button.setAttribute("aria-expanded", String(!answer.hidden));
-  });
-  box.append(el("small", "", `#${item.number} · ${titleCase(item.topic)}`), el("p", "", item.question), button, answer);
-  return box;
-}
-function render() {
-  const items = filtered();
-  $("list").replaceChildren(...items.slice(0, shown).map(card));
-  $("count").textContent = items.length ? `Showing ${Math.min(shown, items.length)} of ${items.length.toLocaleString()} questions` : "No matching questions. Try another word.";
-  $("more").hidden = items.length <= shown;
-  document.querySelectorAll(".topic").forEach(b => b.classList.toggle("on", b.dataset.name === $("filter").value));
-}
-const reset = () => { shown = 20; render(); };
-$("search").addEventListener("input", reset);
-$("filter").addEventListener("change", reset);
-$("more").addEventListener("click", () => { shown += 40; render(); });
+            <p class="count" id="questionCount" role="status">
+                Loading questions...
+            </p>
 
-/* ---------- Quiz ---------- */
-function options(item) {
-  const isNumber = a => /\d/.test(a), right = item.answer.toLowerCase();
-  const answers = [...new Set(all.filter(i => i.topic === item.topic && i.answer.toLowerCase() !== right).map(i => i.answer))];
-  const similar = shuffle(answers.filter(a => isNumber(a) === isNumber(item.answer)));
-  const rest = shuffle(answers.filter(a => !similar.includes(a)));
-  return shuffle([item.answer, ...similar.concat(rest).slice(0, 3)]);
-}
-function showQuestion() {
-  const item = quiz.items[quiz.index];
-  $("qStep").textContent = `Question ${quiz.index + 1} of ${quiz.items.length} · ${titleCase(item.topic)}`;
-  $("qScore").textContent = `⭐ Score ${quiz.score}`;
-  $("qText").textContent = plain(item.question);
-  $("next").disabled = true;
-  $("next").textContent = quiz.index + 1 === quiz.items.length ? "See result" : "Next question →";
-  $("opts").replaceChildren(...options(item).map(text => {
-    const b = el("button", "opt", text);
-    b.type = "button";
-    b.addEventListener("click", () => {
-      const right = text === item.answer;
-      if (right) quiz.score++;
-      [...$("opts").children].forEach(o => {
-        o.disabled = true;
-        if (o.textContent === item.answer) { o.classList.add("good"); o.textContent = "✓ " + o.textContent; }
-      });
-      if (!right) { b.classList.add("bad"); b.textContent = "✗ " + b.textContent; }
-      $("qScore").textContent = `⭐ Score ${quiz.score}`;
-      $("next").disabled = false;
-    });
-    return b;
-  }));
-}
-function startQuiz() {
-  const topic = $("filter").value;
-  quiz = {items: shuffle(all.filter(i => !topic || i.topic === topic)).slice(0, 10), index: 0, score: 0};
-  showQuestion();
-}
-$("next").addEventListener("click", () => {
-  if (!quiz) return startQuiz();
-  if (++quiz.index < quiz.items.length) return showQuestion();
-  $("qStep").textContent = "Quiz complete";
-  $("qText").textContent = `🎉 You scored ${quiz.score} out of ${quiz.items.length}!`;
-  $("opts").replaceChildren();
-  $("next").textContent = "Play again";
-  quiz = null;
-});
+            <div class="question-grid" id="questionGrid"></div>
 
-/* ---------- Load data ---------- */
-async function load() {
-  $("next").disabled = true;
-  try {
-    const res = await fetch("/questions");
-    if (!res.ok) throw new Error("load failed");
-    const data = await res.json();
-    topics = data.topics;
-    all = topics.flatMap(t => t.questions.map(q => ({...q, topic: t.name}))).map((q, i) => ({...q, number: i + 1}));
-    $("totalQ").textContent = data.total_questions.toLocaleString();
-    $("totalT").textContent = topics.length;
-    topics.forEach((t, i) => {
-      const [icon, colour] = STYLE[i % STYLE.length];
-      const b = el("button", "topic");
-      b.type = "button";
-      b.dataset.name = t.name;
-      b.style.setProperty("--c", colour);
-      b.append(el("i", "", icon), el("b", "", titleCase(t.name)), el("span", "", `${t.questions.length} questions →`));
-      b.addEventListener("click", () => {
-        $("filter").value = t.name;
-        $("search").value = "";
-        reset();
-        $("library").scrollIntoView();
-      });
-      $("topicGrid").append(b);
-      $("filter").add(new Option(titleCase(t.name), t.name));
-    });
-    $("next").disabled = false;
-    render();
-  } catch {
-    $("count").textContent = "⚠️ Could not load the questions. Please refresh the page.";
-  }
-  welcome();
-}
-load();
-</script>
+            <button class="button more" id="showMore" type="button" hidden>
+                Show More Questions
+            </button>
+        </section>
+
+        <section class="block" id="quiz">
+            <h2>Quiz Challenge 🏆</h2>
+            <p class="subtitle">
+                Test your knowledge with random questions.
+            </p>
+
+            <div class="quiz-box">
+                <div class="quiz-info">
+                    <span id="quizStep">Ready when you are!</span>
+                    <span id="quizScore"></span>
+                </div>
+
+                <h3 id="quizQuestion">How much do you know?</h3>
+
+                <div class="options" id="quizOptions"></div>
+
+                <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+
+                <button class="button" id="quizNext" type="button">
+                    Start Quiz
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <strong>Mindora AI</strong> · Think Smart. Learn More. Grow Every Day.
+        <br>
+        A knowledge-based learning platform built with FastAPI and scikit-learn.
+    </footer>
+
+    <script>
+        "use strict";
+
+        /* ELEMENTS AND APP STATE */
+
+        const $ = id => document.getElementById(id);
+
+        const topicStyles = [
+            ["🔬", "#2477e8"],
+            ["🏛️", "#b7791f"],
+            ["🌍", "#0f9d76"],
+            ["🕌", "#168a46"],
+            ["⚽", "#e0662f"],
+            ["💻", "#0e8fb8"],
+            ["🤖", "#8b4fe8"],
+            ["📐", "#d83f87"],
+            ["🩺", "#d94452"],
+            ["🧩", "#5b55e8"]
+        ];
+
+        let topics = [];
+        let allQuestions = [];
+        let displayed = 20;
+
+        let chatId = 0;
+        let chatController = null;
+        let chatBusy = false;
+
+        let quiz = null;
+
+        function createElement(tag, className, text) {
+            const element = document.createElement(tag);
+
+            if (className) {
+                element.className = className;
+            }
+
+            if (text !== undefined) {
+                element.textContent = text;
+            }
+
+            return element;
+        }
+
+        function shuffle(items) {
+            const result = [...items];
+
+            for (let i = result.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [result[i], result[j]] = [result[j], result[i]];
+            }
+
+            return result;
+        }
+
+        /* CHATBOT */
+
+        function addMessage(text, type = "") {
+            const message = createElement(
+                "div",
+                "message " + type,
+                text
+            );
+
+            $("messages").appendChild(message);
+            $("messages").scrollTop = $("messages").scrollHeight;
+
+            return message;
+        }
+
+        function welcomeMessage() {
+            $("messages").replaceChildren();
+
+            const message = addMessage(
+                "👋 Hello! Welcome to Mindora AI. Ask me a general knowledge question."
+            );
+
+            if (!allQuestions.length) {
+                return;
+            }
+
+            const suggestions = shuffle(allQuestions).slice(0, 3);
+            const box = createElement("div", "suggestions");
+
+            suggestions.forEach(item => {
+                const button = createElement(
+                    "button",
+                    "suggestion",
+                    item.question
+                );
+
+                button.type = "button";
+
+                button.addEventListener("click", () => {
+                    askQuestion(item.question);
+                });
+
+                box.appendChild(button);
+            });
+
+            message.appendChild(box);
+        }
+
+        async function askQuestion(question) {
+            const cleanQuestion = question.trim();
+
+            if (!cleanQuestion || chatBusy) {
+                return;
+            }
+
+            const requestId = chatId;
+
+            chatBusy = true;
+            $("sendButton").disabled = true;
+            $("chatInput").value = "";
+
+            addMessage(cleanQuestion, "user");
+
+            const reply = addMessage("Searching the knowledge base...");
+
+            chatController = new AbortController();
+
+            try {
+                const response = await fetch("/ask", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify({
+                        question: cleanQuestion
+                    }),
+                    signal: chatController.signal
+                });
+
+                const data = await response.json();
+
+                if (requestId !== chatId) {
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.detail || "Unable to process the question."
+                    );
+                }
+
+                if (
+                    typeof data.answer !== "string" ||
+                    !data.answer.trim()
+                ) {
+                    throw new Error("No valid answer was received.");
+                }
+
+                reply.replaceChildren();
+
+                reply.appendChild(
+                    createElement("div", "message-answer", data.answer)
+                );
+
+                if (
+                    data.matched_question &&
+                    data.matched_question !== "None"
+                ) {
+                    reply.appendChild(
+                        createElement(
+                            "small",
+                            "",
+                            "Matched question: " + data.matched_question
+                        )
+                    );
+
+                    if (
+                        typeof data.confidence === "number" &&
+                        Number.isFinite(data.confidence)
+                    ) {
+                        reply.appendChild(
+                            createElement(
+                                "small",
+                                "",
+                                "Match score: " +
+                                Math.round(data.confidence * 100) + "%"
+                            )
+                        );
+                    }
+                } else {
+                    reply.appendChild(
+                        createElement(
+                            "small",
+                            "",
+                            "No closely matched question was identified."
+                        )
+                    );
+                }
+
+                $("messages").scrollTop = $("messages").scrollHeight;
+
+            } catch (error) {
+                if (error.name === "AbortError") {
+                    return;
+                }
+
+                if (requestId !== chatId) {
+                    return;
+                }
+
+                console.error("Chatbot error:", error);
+
+                reply.textContent =
+                    "Sorry, I could not process your question. Please try again.";
+
+            } finally {
+                if (requestId === chatId) {
+                    chatBusy = false;
+                    chatController = null;
+                    $("sendButton").disabled = false;
+                }
+            }
+        }
+
+        $("chatForm").addEventListener("submit", event => {
+            event.preventDefault();
+            askQuestion($("chatInput").value);
+        });
+
+        $("newChat").addEventListener("click", () => {
+            chatId++;
+
+            if (chatController) {
+                chatController.abort();
+                chatController = null;
+            }
+
+            chatBusy = false;
+            $("sendButton").disabled = false;
+            $("chatInput").value = "";
+
+            welcomeMessage();
+        });
+
+        /* QUESTION LIBRARY */
+
+        function filteredQuestions() {
+            const term = $("searchInput").value.trim().toLowerCase();
+            const selectedTopic = $("topicFilter").value;
+
+            return allQuestions.filter(item => {
+                const matchesTopic =
+                    !selectedTopic || item.topic === selectedTopic;
+
+                const matchesSearch =
+                    !term ||
+                    item.question.toLowerCase().includes(term) ||
+                    item.answer.toLowerCase().includes(term);
+
+                return matchesTopic && matchesSearch;
+            });
+        }
+
+        function createQuestionCard(item) {
+            const card = createElement("article", "question-card");
+
+            const label = createElement(
+                "small",
+                "",
+                "#" + item.number + " · " + item.topic
+            );
+
+            const question = createElement("p", "", item.question);
+
+            const button = createElement(
+                "button",
+                "",
+                "👁 Show Answer"
+            );
+
+            button.type = "button";
+            button.setAttribute("aria-expanded", "false");
+
+            const answer = createElement("div", "answer", item.answer);
+            answer.hidden = true;
+
+            button.addEventListener("click", () => {
+                answer.hidden = !answer.hidden;
+
+                button.textContent = answer.hidden
+                    ? "👁 Show Answer"
+                    : "🙈 Hide Answer";
+
+                button.setAttribute(
+                    "aria-expanded",
+                    String(!answer.hidden)
+                );
+            });
+
+            card.append(label, question, button, answer);
+
+            return card;
+        }
+
+        function renderQuestions() {
+            const results = filteredQuestions();
+
+            $("questionGrid").replaceChildren(
+                ...results.slice(0, displayed).map(createQuestionCard)
+            );
+
+            if (results.length === 0) {
+                $("questionGrid").appendChild(
+                    createElement(
+                        "div",
+                        "empty-state",
+                        "No matching questions found. Try another search."
+                    )
+                );
+            }
+
+            $("questionCount").textContent = results.length
+                ? "Showing " +
+                  Math.min(displayed, results.length) +
+                  " of " +
+                  results.length.toLocaleString() +
+                  " questions"
+                : "No matching questions found.";
+
+            $("showMore").hidden = results.length <= displayed;
+
+            document.querySelectorAll(".topic-card").forEach(button => {
+                button.classList.toggle(
+                    "active",
+                    button.dataset.name === $("topicFilter").value
+                );
+            });
+        }
+
+        function resetLibrary() {
+            displayed = 20;
+            renderQuestions();
+        }
+
+        $("searchInput").addEventListener("input", resetLibrary);
+        $("topicFilter").addEventListener("change", resetLibrary);
+
+        $("showMore").addEventListener("click", () => {
+            displayed += 40;
+            renderQuestions();
+        });
+
+        /* QUIZ */
+
+        function getOptions(item) {
+            const correct = item.answer;
+
+            const alternatives = allQuestions
+                .filter(question =>
+                    question.topic === item.topic &&
+                    question.answer.toLowerCase() !== correct.toLowerCase()
+                )
+                .map(question => question.answer.trim())
+                .filter(Boolean);
+
+            const unique = [...new Set(alternatives)];
+
+            return shuffle([
+                correct,
+                ...shuffle(unique).slice(0, 3)
+            ]);
+        }
+
+        function displayQuizQuestion() {
+            const item = quiz.items[quiz.index];
+
+            $("quizStep").textContent =
+                "Question " + (quiz.index + 1) +
+                " of " + quiz.items.length;
+
+            $("quizScore").textContent = "⭐ Score: " + quiz.score;
+            $("quizQuestion").textContent = item.question;
+            $("quizFeedback").textContent = "";
+            $("quizNext").disabled = true;
+
+            $("quizNext").textContent =
+                quiz.index === quiz.items.length - 1
+                    ? "See Result"
+                    : "Next Question →";
+
+            const choices = getOptions(item);
+
+            $("quizOptions").replaceChildren(
+                ...choices.map(answer => {
+                    const button = createElement("button", "option", answer);
+                    button.type = "button";
+
+                    button.addEventListener("click", () => {
+                        if (quiz.answered) {
+                            return;
+                        }
+
+                        quiz.answered = true;
+
+                        const correct = answer === item.answer;
+
+                        if (correct) {
+                            quiz.score++;
+                            $("quizFeedback").textContent = "✓ Correct answer!";
+                        } else {
+                            $("quizFeedback").textContent =
+                                "Not quite. The correct answer is shown in green.";
+                        }
+
+                        [...$("quizOptions").children].forEach(option => {
+                            option.disabled = true;
+
+                            if (option.textContent === item.answer) {
+                                option.classList.add("correct");
+                            }
+                        });
+
+                        if (!correct) {
+                            button.classList.add("wrong");
+                        }
+
+                        $("quizScore").textContent =
+                            "⭐ Score: " + quiz.score;
+
+                        $("quizNext").disabled = false;
+                    });
+
+                    return button;
+                })
+            );
+        }
+
+        function startQuiz() {
+            const selectedTopic = $("topicFilter").value;
+
+            const available = allQuestions.filter(item =>
+                !selectedTopic || item.topic === selectedTopic
+            );
+
+            if (available.length < 2) {
+                $("quizQuestion").textContent =
+                    "Not enough questions are available for this quiz.";
+
+                $("quizOptions").replaceChildren();
+                $("quizFeedback").textContent =
+                    "Please choose another topic.";
+
+                $("quizNext").disabled = true;
+                return;
+            }
+
+            quiz = {
+                items: shuffle(available).slice(0, 10),
+                index: 0,
+                score: 0,
+                answered: false
+            };
+
+            displayQuizQuestion();
+        }
+
+        $("quizNext").addEventListener("click", () => {
+            if (!quiz) {
+                startQuiz();
+                return;
+            }
+
+            if (!quiz.answered) {
+                return;
+            }
+
+            quiz.index++;
+
+            if (quiz.index < quiz.items.length) {
+                quiz.answered = false;
+                displayQuizQuestion();
+                return;
+            }
+
+            const finalScore = quiz.score;
+            const total = quiz.items.length;
+
+            $("quizStep").textContent = "Quiz Completed!";
+            $("quizQuestion").textContent =
+                "🎉 You scored " + finalScore + " out of " + total + "!";
+
+            $("quizScore").textContent = "";
+            $("quizOptions").replaceChildren();
+
+            $("quizFeedback").textContent =
+                finalScore === total
+                    ? "Excellent work! You answered every question correctly."
+                    : "Good effort! Keep learning and try again.";
+
+            $("quizNext").textContent = "Play Again";
+            quiz = null;
+        });
+
+        /* LOAD QUESTIONS FROM FASTAPI */
+
+        async function loadQuestions() {
+            try {
+                const response = await fetch("/questions", {
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error("Could not load questions.");
+                }
+
+                const data = await response.json();
+
+                if (!Array.isArray(data.topics)) {
+                    throw new Error("Invalid topics data.");
+                }
+
+                topics = data.topics;
+
+                allQuestions = topics.flatMap(topic => {
+                    if (
+                        !topic ||
+                        typeof topic.name !== "string" ||
+                        !Array.isArray(topic.questions)
+                    ) {
+                        return [];
+                    }
+
+                    return topic.questions
+                        .filter(question =>
+                            question &&
+                            typeof question.question === "string" &&
+                            typeof question.answer === "string"
+                        )
+                        .map(question => ({
+                            question: question.question.trim(),
+                            answer: question.answer.trim(),
+                            topic: topic.name
+                        }))
+                        .filter(item => item.question && item.answer);
+                }).map((item, index) => ({
+                    ...item,
+                    number: index + 1
+                }));
+
+                $("totalQuestions").textContent =
+                    allQuestions.length.toLocaleString();
+
+                $("totalTopics").textContent = topics.filter(topic =>
+                    topic &&
+                    typeof topic.name === "string" &&
+                    Array.isArray(topic.questions)
+                ).length;
+
+                $("topicGrid").replaceChildren();
+                $("topicFilter").replaceChildren(
+                    new Option("All Topics", "")
+                );
+
+                const validTopics = topics.filter(topic =>
+                    topic &&
+                    typeof topic.name === "string" &&
+                    Array.isArray(topic.questions)
+                );
+
+                validTopics.forEach((topic, index) => {
+                    const [icon, color] =
+                        topicStyles[index % topicStyles.length];
+
+                    const button = createElement("button", "topic-card");
+
+                    button.type = "button";
+                    button.dataset.name = topic.name;
+                    button.style.setProperty("--color", color);
+
+                    button.append(
+                        createElement("i", "topic-icon", icon),
+                        createElement("b", "", topic.name),
+                        createElement(
+                            "span",
+                            "",
+                            topic.questions.length + " Questions →"
+                        )
+                    );
+
+                    button.addEventListener("click", () => {
+                        $("topicFilter").value = topic.name;
+                        $("searchInput").value = "";
+                        resetLibrary();
+
+                        $("library").scrollIntoView({
+                            behavior: "smooth"
+                        });
+                    });
+
+                    $("topicGrid").appendChild(button);
+
+                    $("topicFilter").add(
+                        new Option(topic.name, topic.name)
+                    );
+                });
+
+                renderQuestions();
+                welcomeMessage();
+
+                if (allQuestions.length === 0) {
+                    $("questionCount").textContent =
+                        "No questions are available in the dataset.";
+                }
+
+            } catch (error) {
+                console.error("Loading error:", error);
+
+                $("questionCount").textContent =
+                    "Unable to load questions. Please check the server and refresh.";
+
+                $("totalQuestions").textContent = "0";
+                $("totalTopics").textContent = "0";
+
+                $("topicGrid").replaceChildren();
+                $("questionGrid").replaceChildren();
+                $("messages").replaceChildren();
+
+                addMessage(
+                    "The question library is currently unavailable. Please refresh the page."
+                );
+            }
+        }
+
+        loadQuestions();
+    </script>
+
 </body>
 </html>
